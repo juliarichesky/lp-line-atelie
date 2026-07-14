@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-chocolate: #443025;
+  --color-aloewood: #7f5836;
+  --color-milk-tea: #aa7f66;
+  --color-sakura: #ec9c9d;
+  --color-misty-rose: #f2cfd2;
+
+  --color-success: #78ae7f;
+  --color-warning: #e5ba6e;
+  --color-error: #d37272;
+  --color-info: #6babd3;
+
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+
+  --shadow-soft: 0 4px 20px rgba(68, 48, 37, 0.08);
+  --shadow-intense: 0 8px 32px rgba(68, 48, 37, 0.16);
+
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: ease;
+
+  --animate-float-soft: float-soft 8s ease-in-out infinite;
+  --animate-float-soft-delayed: float-soft 9s ease-in-out 1.2s infinite;
+  --animate-rise: rise-in 0.9s ease both;
+  --animate-rise-delayed: rise-in 0.9s ease 0.15s both;
+  --animate-rise-delayed-2: rise-in 0.9s ease 0.3s both;
+  --animate-rise-delayed-3: rise-in 0.9s ease 0.45s both;
+  --animate-hero-image: hero-image-in 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-image-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    color: var(--color-dark-chocolate);
+    background-color: var(--color-misty-rose);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+}
+
+/* Dissolve a foto no fundo — fades longos, sem aresta de box */
+.hero-photo-blend {
+  -webkit-mask-image: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 8%,
+    rgba(0, 0, 0, 0.12) 22%,
+    rgba(0, 0, 0, 0.45) 38%,
+    rgba(0, 0, 0, 0.82) 55%,
+    #000 72%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 8%,
+    rgba(0, 0, 0, 0.12) 22%,
+    rgba(0, 0, 0, 0.45) 38%,
+    rgba(0, 0, 0, 0.82) 55%,
+    #000 72%,
+    #000 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.atelier-photo-blend {
+  -webkit-mask-image: linear-gradient(
+    100deg,
+    transparent 0%,
+    transparent 4%,
+    rgba(0, 0, 0, 0.08) 14%,
+    rgba(0, 0, 0, 0.35) 30%,
+    rgba(0, 0, 0, 0.75) 48%,
+    #000 62%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    100deg,
+    transparent 0%,
+    transparent 4%,
+    rgba(0, 0, 0, 0.08) 14%,
+    rgba(0, 0, 0, 0.35) 30%,
+    rgba(0, 0, 0, 0.75) 48%,
+    #000 62%,
+    #000 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.atelier-photo-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #f7ebe8 0%,
+      rgba(247, 235, 232, 0.7) 8%,
+      transparent 24%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 52%,
+      rgba(247, 235, 232, 0.4) 74%,
+      rgba(247, 235, 232, 0.88) 90%,
+      #f7ebe8 100%
+    ),
+    linear-gradient(
+      90deg,
+      #f7ebe8 0%,
+      rgba(247, 235, 232, 0.98) 14%,
+      rgba(247, 235, 232, 0.55) 32%,
+      rgba(247, 235, 232, 0.15) 46%,
+      transparent 58%
+    );
+}
+
+.linen-texture {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 10px,
+      rgba(127, 88, 54, 0.028) 10px,
+      rgba(127, 88, 54, 0.028) 11px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 10px,
+      rgba(127, 88, 54, 0.028) 10px,
+      rgba(127, 88, 54, 0.028) 11px
+    );
+}
+
+.hero-photo-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #fbf4f1 0%,
+      rgba(251, 244, 241, 0.75) 8%,
+      transparent 22%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 50%,
+      rgba(242, 207, 210, 0.35) 72%,
+      rgba(242, 207, 210, 0.85) 90%,
+      #f2cfd2 100%
+    ),
+    linear-gradient(
+      90deg,
+      #f2cfd2 0%,
+      rgba(242, 207, 210, 0.85) 12%,
+      rgba(247, 235, 232, 0.35) 32%,
+      transparent 52%
+    );
+}
+
+/* Borda bordada — padrões que repetem sem distorcer (usado em StitchBorder e molduras) */
+.towel-rib-band {
+  background-color: rgba(242, 207, 210, 0.48);
+  background-image: repeating-linear-gradient(
+    128deg,
+    transparent 0,
+    transparent 5px,
+    rgba(255, 255, 255, 0.62) 5px,
+    rgba(255, 255, 255, 0.62) 9px
+  );
+}
+
+.towel-rib-band-wide {
+  background-color: rgba(242, 207, 210, 0.48);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 14px,
+    rgba(255, 255, 255, 0.62) 14px,
+    rgba(255, 255, 255, 0.62) 20px
+  );
+}
+
+.towel-dash-line {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ec9c9d 0,
+    #ec9c9d 6px,
+    transparent 6px,
+    transparent 14px
+  );
+  background-size: 100% 1.5px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.towel-dash-line-double {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      #ec9c9d 0,
+      #ec9c9d 5px,
+      transparent 5px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(170, 127, 102, 0.45) 0,
+      rgba(170, 127, 102, 0.45) 4px,
+      transparent 4px,
+      transparent 11px
+    );
+  background-size:
+    100% 1.5px,
+    100% 1px;
+  background-position:
+    center 35%,
+    center 75%;
+  background-repeat: no-repeat;
+}
+
+.polaroid-card {
+  background: #fffaf7;
+  padding: 0.7rem 0.7rem 1.1rem;
+  box-shadow:
+    0 1px 2px rgba(68, 48, 37, 0.06),
+    0 8px 24px rgba(68, 48, 37, 0.1);
+  border: 1px solid rgba(242, 207, 210, 0.45);
+}
