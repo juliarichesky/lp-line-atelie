@@ -1,14 +1,7 @@
 import { useEffect, useId, useState } from "react";
+import { Link } from "react-router-dom";
+import { catalogCategories, type CatalogLink } from "../data/catalog";
 import Logo from "./Logo";
-
-const catalogCategories = [
-  { label: "Ver tudo", href: "/catalogo" },
-  { label: "Acessórios", href: "/catalogo/acessorios" },
-  { label: "Decoração", href: "/catalogo/decoracao" },
-  { label: "Bolsas", href: "/catalogo/bolsas" },
-  { label: "Bebê & Infantil", href: "/catalogo/bebe" },
-  { label: "Personalizados", href: "/catalogo/personalizados" },
-];
 
 type NavIconName =
   | "home"
@@ -24,7 +17,7 @@ type NavLink = {
   label: string;
   href: string;
   icon: NavIconName;
-  children?: { label: string; href: string }[];
+  children?: CatalogLink[];
 };
 
 const leftNav: NavLink[] = [
@@ -121,13 +114,97 @@ const NavIcon = ({
   }
 };
 
+const CatalogMegaPanel = ({
+  categories,
+}: {
+  categories: CatalogLink[];
+}) => {
+  const [active, setActive] = useState<CatalogLink | null>(null);
+
+  return (
+    <div
+      role="menu"
+      className="invisible absolute top-[calc(100%+0.55rem)] left-0 z-50 w-[min(34rem,calc(100vw-2rem))] origin-top-left translate-y-1 rounded-md border border-aloewood/15 bg-[#fbf4f1] p-5 opacity-0 shadow-intense transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
+      onMouseLeave={() => setActive(null)}
+    >
+      {active?.children ? (
+        <div>
+          <button
+            type="button"
+            onClick={() => setActive(null)}
+            className="mb-4 inline-flex items-center gap-1.5 font-body text-[0.72rem] tracking-[0.14em] text-aloewood uppercase transition-colors duration-300 hover:text-sakura"
+          >
+            <span aria-hidden="true">←</span>
+            Voltar
+          </button>
+          <p className="font-heading text-lg tracking-wide text-dark-chocolate">
+            {active.label}
+          </p>
+          <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3">
+            {active.children.map((sub) => (
+              <Link
+                key={sub.href}
+                to={sub.href}
+                role="menuitem"
+                className="rounded-md px-2 py-2 font-body text-[0.85rem] text-dark-chocolate transition-colors duration-300 hover:bg-sakura/35 hover:text-aloewood"
+              >
+                {sub.label}
+              </Link>
+            ))}
+          </div>
+          <Link
+            to={active.href}
+            className="mt-5 inline-flex font-body text-[0.72rem] tracking-[0.14em] text-sakura uppercase transition-colors duration-300 hover:text-aloewood"
+          >
+            Ver tudo em {active.label.toLowerCase()}
+          </Link>
+        </div>
+      ) : (
+        <div>
+          <p className="mb-4 font-body text-[0.68rem] tracking-[0.28em] text-aloewood uppercase">
+            Catálogo
+          </p>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-1 sm:grid-cols-3">
+            {categories.map((item) =>
+              item.children?.length ? (
+                <button
+                  key={item.href}
+                  type="button"
+                  role="menuitem"
+                  onClick={() => setActive(item)}
+                  className="flex items-center justify-between gap-2 rounded-md px-2 py-2 text-left font-body text-[0.85rem] text-dark-chocolate transition-colors duration-300 hover:bg-sakura/35 hover:text-aloewood"
+                >
+                  <span>{item.label}</span>
+                  <span className="text-aloewood/55" aria-hidden="true">
+                    ›
+                  </span>
+                </button>
+              ) : (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  role="menuitem"
+                  className="rounded-md px-2 py-2 font-body text-[0.85rem] text-dark-chocolate transition-colors duration-300 hover:bg-sakura/35 hover:text-aloewood"
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const NavItem = ({ label, href, icon, children }: NavLink) => {
   const hasDropdown = Boolean(children?.length);
+  const isCatalog = label === "Catálogo";
 
   return (
     <div className="group relative flex min-w-[4.75rem] flex-col items-center px-1.5 xl:min-w-[5.25rem] xl:px-2">
-      <a
-        href={href}
+      <Link
+        to={href}
         className="flex flex-col items-center gap-1.5 text-dark-chocolate transition-colors duration-300 hover:text-aloewood"
         aria-haspopup={hasDropdown ? "menu" : undefined}
       >
@@ -137,27 +214,12 @@ const NavItem = ({ label, href, icon, children }: NavLink) => {
         <span className="font-heading text-[0.78rem] font-medium tracking-[0.12em] uppercase xl:text-[0.82rem]">
           {label}
         </span>
-      </a>
+      </Link>
 
-      {hasDropdown && (
+      {hasDropdown && isCatalog && (
         <>
-          {/* hover bridge so dropdown doesn't close in the gap */}
-          <div className="absolute top-full left-1/2 z-40 h-3 w-44 -translate-x-1/2" />
-          <div
-            role="menu"
-            className="invisible absolute top-[calc(100%+0.55rem)] left-1/2 z-50 w-48 -translate-x-1/2 translate-y-1 rounded-md border border-aloewood/15 bg-[#fbf4f1] py-2 opacity-0 shadow-intense transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
-          >
-            {children!.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                role="menuitem"
-                className="block px-4 py-2.5 font-body text-[0.8rem] tracking-wide text-dark-chocolate transition-colors duration-300 hover:bg-sakura/35 hover:text-aloewood"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
+          <div className="absolute top-full left-0 z-40 h-3 w-full min-w-[34rem]" />
+          <CatalogMegaPanel categories={children!} />
         </>
       )}
     </div>
@@ -198,6 +260,8 @@ const NavGroup = ({
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
+  const [mobileActiveCategory, setMobileActiveCategory] =
+    useState<CatalogLink | null>(null);
   const menuId = useId();
 
   useEffect(() => {
@@ -208,8 +272,15 @@ const Header = () => {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (!menuOpen) setCatalogOpen(false);
+    if (!menuOpen) {
+      setCatalogOpen(false);
+      setMobileActiveCategory(null);
+    }
   }, [menuOpen]);
+
+  useEffect(() => {
+    if (!catalogOpen) setMobileActiveCategory(null);
+  }, [catalogOpen]);
 
   const allNav = [...leftNav, ...rightNav];
 
@@ -249,7 +320,7 @@ const Header = () => {
           <NavGroup items={rightNav} align="start" label="Principal direita" />
         </div>
 
-        <div className="relative flex justify-center px-4 pb-8 pt-1 lg:hidden">
+        <div className="relative flex justify-center px-4 pt-1 pb-8 lg:hidden">
           <Logo heightClassName="h-32 sm:h-36" />
         </div>
       </div>
@@ -281,7 +352,10 @@ const Header = () => {
             </button>
           </div>
 
-          <nav aria-label="Menu mobile" className="flex flex-col gap-1 p-4">
+          <nav
+            aria-label="Menu mobile"
+            className="flex flex-1 flex-col gap-1 overflow-y-auto p-4"
+          >
             {allNav.map((item) => (
               <div key={item.href}>
                 {item.children ? (
@@ -300,23 +374,74 @@ const Header = () => {
                       </span>
                     </button>
                     {catalogOpen && (
-                      <div className="mb-1 ml-8 flex flex-col border-l border-aloewood/20 pl-3">
-                        {item.children.map((child) => (
-                          <a
-                            key={child.href}
-                            href={child.href}
-                            className="rounded-md px-3 py-2 font-body text-sm text-dark-chocolate/90 transition-colors duration-300 hover:bg-sakura/30"
-                            onClick={() => setMenuOpen(false)}
-                          >
-                            {child.label}
-                          </a>
-                        ))}
+                      <div className="mb-2 ml-4 rounded-md border border-aloewood/15 bg-[#fbf4f1] p-3">
+                        {mobileActiveCategory?.children ? (
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => setMobileActiveCategory(null)}
+                              className="mb-3 inline-flex items-center gap-1.5 font-body text-[0.7rem] tracking-[0.14em] text-aloewood uppercase"
+                            >
+                              <span aria-hidden="true">←</span>
+                              Voltar
+                            </button>
+                            <p className="mb-2 font-heading text-base text-dark-chocolate">
+                              {mobileActiveCategory.label}
+                            </p>
+                            <div className="grid grid-cols-2 gap-1">
+                              {mobileActiveCategory.children.map((sub) => (
+                                <Link
+                                  key={sub.href}
+                                  to={sub.href}
+                                  className="rounded-md px-2 py-2 font-body text-sm text-dark-chocolate/90 transition-colors duration-300 hover:bg-sakura/30"
+                                  onClick={() => setMenuOpen(false)}
+                                >
+                                  {sub.label}
+                                </Link>
+                              ))}
+                            </div>
+                            <Link
+                              to={mobileActiveCategory.href}
+                              className="mt-3 inline-flex font-body text-[0.7rem] tracking-[0.14em] text-sakura uppercase"
+                              onClick={() => setMenuOpen(false)}
+                            >
+                              Ver tudo
+                            </Link>
+                          </div>
+                        ) : (
+                          <div className="grid grid-cols-2 gap-1">
+                            {item.children.map((child) =>
+                              child.children?.length ? (
+                                <button
+                                  key={child.href}
+                                  type="button"
+                                  className="flex items-center justify-between rounded-md px-2 py-2 text-left font-body text-sm text-dark-chocolate/90 transition-colors duration-300 hover:bg-sakura/30"
+                                  onClick={() =>
+                                    setMobileActiveCategory(child)
+                                  }
+                                >
+                                  <span>{child.label}</span>
+                                  <span aria-hidden="true">›</span>
+                                </button>
+                              ) : (
+                                <Link
+                                  key={child.href}
+                                  to={child.href}
+                                  className="rounded-md px-2 py-2 font-body text-sm text-dark-chocolate/90 transition-colors duration-300 hover:bg-sakura/30"
+                                  onClick={() => setMenuOpen(false)}
+                                >
+                                  {child.label}
+                                </Link>
+                              ),
+                            )}
+                          </div>
+                        )}
                       </div>
                     )}
                   </>
                 ) : (
-                  <a
-                    href={item.href}
+                  <Link
+                    to={item.href}
                     className="flex items-center gap-3 rounded-md px-3 py-3 text-dark-chocolate transition-colors duration-300 hover:bg-sakura/35"
                     onClick={() => setMenuOpen(false)}
                   >
@@ -326,7 +451,7 @@ const Header = () => {
                     <span className="font-heading text-base tracking-[0.12em] uppercase">
                       {item.label}
                     </span>
-                  </a>
+                  </Link>
                 )}
               </div>
             ))}

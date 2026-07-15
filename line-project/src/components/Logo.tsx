@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import logoSrc from "../assets/logo-line.png";
 
 type LogoProps = {
@@ -11,8 +12,8 @@ const Logo = ({
   heightClassName = "h-28 sm:h-32 lg:h-36",
 }: LogoProps) => {
   return (
-    <a
-      href="/"
+    <Link
+      to="/"
       className={`inline-flex items-center justify-center transition-opacity duration-300 hover:opacity-85 ${className}`}
       aria-label="Linê Ateliê — início"
     >
@@ -22,7 +23,7 @@ const Logo = ({
         className={`w-auto object-contain ${heightClassName}`}
         decoding="async"
       />
-    </a>
+    </Link>
   );
 };
 

@@ -1,4 +1,5 @@
-import atelierXicaras from "../../assets/atelier-xicaras.png";
+import { Link } from "react-router-dom";
+import heroBg from "../../assets/bg2.png";
 import OrnamentalDivider from "../OrnamentalDivider";
 import { IconArrow } from "../icons/BrandIcons";
 
@@ -7,27 +8,15 @@ const IntroBlend = () => {
     <section className="bg-[#f7ebe8]">
       <div className="relative min-h-[68vh] overflow-hidden lg:min-h-[76vh]">
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, rgba(255,255,255,0.9) 1.2px, transparent 1.3px)",
-            backgroundSize: "14px 14px",
-          }}
-          aria-hidden="true"
-        />
-
-        <div
-          className="pointer-events-none absolute inset-0 overflow-hidden"
+          className="pointer-events-none absolute inset-0"
           aria-hidden="true"
         >
-          <div className="atelier-photo-blend absolute inset-y-0 right-0 w-full sm:w-[88%] md:w-[76%] lg:w-[62%]">
-            <img
-              src={atelierXicaras}
-              alt=""
-              className="h-full w-full object-cover object-[58%_center] sm:object-[50%_center] lg:object-[44%_center]"
-              decoding="async"
-            />
-          </div>
+          <img
+            src={heroBg}
+            alt=""
+            className="h-full w-full object-cover object-[72%_center] sm:object-[68%_center] lg:object-[62%_center]"
+            decoding="async"
+          />
           <div className="atelier-photo-fade" />
         </div>
 
@@ -47,19 +36,19 @@ const IntroBlend = () => {
             </p>
 
             <div className="animate-rise-delayed-3 mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="/catalogo"
+              <Link
+                to="/catalogo"
                 className="inline-flex items-center gap-2 rounded-md bg-sakura px-6 py-3 font-body text-sm tracking-[0.12em] text-white uppercase transition-transform duration-300 hover:-translate-y-0.5 hover:bg-sakura/90"
               >
                 Ver catálogo
                 <IconArrow />
-              </a>
-              <a
-                href="/orcamento"
+              </Link>
+              <Link
+                to="/orcamento"
                 className="inline-flex items-center gap-2 rounded-md border border-dark-chocolate/20 bg-white/60 px-6 py-3 font-body text-sm tracking-[0.12em] text-dark-chocolate uppercase backdrop-blur-sm transition-colors duration-300 hover:border-aloewood hover:bg-white/85"
               >
                 Pedir orçamento
-              </a>
+              </Link>
             </div>
           </div>
         </div>
