@@ -1,0 +1,72 @@
+/**
+ * Add .js class to body tag if JavaScript is enabled
+ *
+ * @since 1.0.0
+ */
+document.getElementsByTagName( "body" )[0].className += " js";
+
+(function($) {
+
+	$( document ).ready( function() {
+
+		// Mobile Search
+		// ==================================================
+
+		// Find only once; unchanging.
+		$transitionLength = 200;
+		$headerHeight = $( ".before-header" ).height();
+		$searchHeight = $( "#header-search" ).height();
+		$headerWithSearch = $headerHeight + $searchHeight;
+
+		$( ".search-toggle" ).click(function() {
+
+			if ( $( window ).width() < 1024 ) {
+
+				// Find every time the window width changes.
+				$adminHeight = $( "#wpadminbar" ).height();
+
+				// Search is being shown.
+				if( $( "#header-search" ).hasClass( "hide" ) ) {
+
+					// Update our note-to-self that the search is now visible.
+					$( "#header-search" ).removeClass( "hide" );
+
+					// Increase mobile nav height to display search bar.
+					$( ".before-header" ).animate({ height: $headerWithSearch }, $transitionLength );
+
+					// Move site down when search is visible.
+					$( ".site-header" ).animate( { marginTop: $headerWithSearch }, $transitionLength );
+
+					// Don't forget to consider the navigation.
+					$navHeightOffset = $headerWithSearch + $adminHeight;
+
+				}
+
+				// Search is being hidden.
+				else {
+
+					// Update our note-to-self that the search is now hidden.
+					$( "#header-search" ).addClass( "hide" );
+
+					// Decrease mobile bar's height to hide search bar.
+					$( ".before-header" ).animate( { height: $headerHeight }, $transitionLength );
+
+					// Move site up when search is hidden.
+					$( ".site-header" ).animate( { marginTop: $headerHeight }, $transitionLength );
+
+					// Don't forget to consider the navigation.
+					$navHeightOffset = $headerHeight + $adminHeight;
+
+				}
+
+				// Either way, let's update the nav.
+				$( ".nav-primary" ).animate( { marginTop: $navHeightOffset }, $transitionLength );
+				$( ".nav-primary" ).css( { height: "calc(100% - " + $navHeightOffset + "px)" } );
+
+			}
+
+		});
+
+	});
+
+})( jQuery );
